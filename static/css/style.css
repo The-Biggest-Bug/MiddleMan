@@ -1,0 +1,49 @@
+header{
+    background-color:darkblue;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+}
+
+footer{
+    background-color:darkblue;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+}
+
+h1{
+    color:bisque;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align:center;
+}
+
+.footer-p-color{
+    color:bisque;
+    text-align:center;
+}
+
+.username{
+    text-align:right;
+    color: bisque;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-right: 10px;
+}
+
+.form{
+    display: grid;
+    place-items: center;
+    border:5px solid cornflowerblue;
+}
+
+.div{
+    padding-top:150px;
+    padding-right:200px;
+    padding-left:200px;
+}
+
+body{
+    background-color:bisque
+}
