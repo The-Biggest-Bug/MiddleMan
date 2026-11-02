@@ -4,7 +4,9 @@ import json
 
 app = Flask(__name__)
 
-DATABASE = './db/MiddleManData.db'
+DATABASE = './MiddleMan/db/MiddleManData.db'
+
+global patient_results
 
 #opening database connection
 def get_db():
@@ -34,19 +36,42 @@ def login():
         cursor.execute("SELECT username FROM users WHERE username = ? AND password = ?", (u_name, p_word))
         users = cursor.fetchone()
         #result = json.dumps(dict(users))
+    
+        global result
         result = str(users[0])
         
         if result is None:
             return render_template("login.html")
             
-        return render_template("home.html", result=result)
+        return redirect(url_for("home"))
     
     return render_template("login.html")
 
-@app.route("/home", methods=["GET", "POST"])
+@app.route("/home", methods=["GET"])
 def home():
     if request.method == "GET":
-        return render_template("home.html")
+        db = get_db()
+        cursor = db.cursor()
+
+        cursor.execute("""
+            SELECT p.f_name, p.l_name, p.age, p.race, pl.name AS plan_name, n.name AS net_name, f.name AS form_name 
+                FROM patients AS p
+                JOIN insurance_plans AS pl 
+                ON p.plan = pl.plan_id
+                JOIN insurance_networks AS n 
+                ON p.network = n.network_id
+                JOIN formularies AS f 
+                ON p.med_plan = f.formulary_id;
+        """)
+
+        patient_results = cursor.fetchall()
+
+        if patient_results is None:
+            return render_template("error.html")
+    
+        return render_template("home.html", patient_results=patient_results, result=result)
+
+        
 
 
 if __name__ == '__main__':

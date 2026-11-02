@@ -11,8 +11,31 @@
 </header>
 
 <div>
-
-    <div>
+    <h2>Your Patient List:</h2>
+    <div class="div-b">
+        
+        <table>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Age</th>
+                <th>Race</th>
+                <th>Insurance Plan</th>
+                <th>Insurance Network</th>
+                <th>Formulary</th>
+            </tr>
+            {% for field in patient_results %}
+                <tr>
+                    <td>{{ field.f_name }}</td>
+                    <td>{{ field.l_name }}</td>
+                    <td>{{ field.age }}</td>
+                    <td>{{ field.race }}</td>
+                    <td>{{ field.plan_name }}</td>
+                    <td>{{ field.net_name }}</td>
+                    <td>{{ field.form_name }}</td>
+                </tr>
+            {% endfor %}
+        </table>
         
     </div>
 
