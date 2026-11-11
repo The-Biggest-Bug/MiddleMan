@@ -5,8 +5,9 @@ conn.execute("PRAGMA foreign_keys = ON")
 
 cursor = conn.cursor()
 
-cursor.execute("""DROP TABLE patients""")
-cursor.execute("""DROP TABLE medications""")
+#cursor.execute("""DROP TABLE patients""")
+#cursor.execute("""DROP TABLE medications""")
+#cursor.execute("""DROP TABLE users""")
 
 
 cursor.execute("""

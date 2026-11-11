@@ -54,7 +54,7 @@ def home():
         cursor = db.cursor()
 
         cursor.execute("""
-            SELECT p.f_name, p.l_name, p.age, p.race, pl.name AS plan_name, n.name AS net_name, f.name AS form_name 
+            SELECT p.patient_id, p.f_name, p.l_name, p.age, p.race, pl.name AS plan_name, n.name AS net_name, f.name AS form_name 
                 FROM patients AS p
                 JOIN insurance_plans AS pl 
                 ON p.plan = pl.plan_id
@@ -69,9 +69,7 @@ def home():
         if patient_results is None:
             return render_template("error.html")
     
-        return render_template("home.html", patient_results=patient_results, result=result)
-
-        
+        return render_template("home.html", patient_results=patient_results, result=result) 
 
 
 if __name__ == '__main__':

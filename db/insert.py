@@ -1,11 +1,22 @@
 import sqlite3
 
 
-conn = sqlite3.connect("MiddleManData.db")
+conn = sqlite3.connect("./MiddleMan/db/MiddleManData.db")
 conn.execute("PRAGMA foreign_keys = ON")
 
 cursor = conn.cursor()
 
+#cursor.execute('''UPDATE users 
+                #SET auth_key = 'test123' 
+                #WHERE user_id = 'U1';''')
+
+cursor.execute('''DELETE FROM users 
+                WHERE user_id IS NULL;''')
+
+conn.commit()
+conn.close()
+
+'''
 cursor.execute(
     """
     INSERT INTO users (user_id, f_name, l_name, healthcare_center, department, username, password) VALUES
@@ -110,4 +121,4 @@ cursor.execute(
 )
 
 conn.commit()
-conn.close()
+conn.close()'''

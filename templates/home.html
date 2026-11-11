@@ -16,6 +16,7 @@
         
         <table>
             <tr>
+                <th>Patient ID</th>
                 <th>First Name</th>
                 <th>Last Name</th>
                 <th>Age</th>
@@ -26,6 +27,7 @@
             </tr>
             {% for field in patient_results %}
                 <tr>
+                    <td>{{ field.patient_id }}</td>
                     <td>{{ field.f_name }}</td>
                     <td>{{ field.l_name }}</td>
                     <td>{{ field.age }}</td>
@@ -33,9 +35,13 @@
                     <td>{{ field.plan_name }}</td>
                     <td>{{ field.net_name }}</td>
                     <td>{{ field.form_name }}</td>
+                    
                 </tr>
             {% endfor %}
         </table>
+        <form>
+            <button><a href="{url_for('')}">Modify Patient</a></button>
+        </form>
         
     </div>
 
