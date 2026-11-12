@@ -36,12 +36,13 @@ def login():
         cursor.execute("SELECT username FROM users WHERE username = ? AND password = ?", (u_name, p_word))
         users = cursor.fetchone()
         #result = json.dumps(dict(users))
-    
+        if users is None:
+            return render_template("error.html")
+        
         global result
         result = str(users[0])
         
-        if result is None:
-            return render_template("login.html")
+        
             
         return redirect(url_for("home"))
     

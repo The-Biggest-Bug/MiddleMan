@@ -5,15 +5,21 @@
 
 {% block body %}
 <header>
+
     <h1>MiddleMan</h1>
-    <h3 class="username"><strong>Welcome, {{ result }}</strong></h3>
 
 </header>
 
 <div>
 
-    <div>
+    <div style="margin-top:100px; margin-left:50px;">
         <p>An error has occured loading content</p>
+        <br>
+        
+        <form action="{{ url_for('login') }}" method="GET">
+        <button type="">Redirect back to login</button>
+        </form>
+
     </div>
 
 </div>
