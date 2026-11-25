@@ -1,0 +1,57 @@
+{%extends "base.html"%}
+
+{%block title%}Add Patient{%endblock%}
+
+
+{% block body %}
+<header>
+    <h1>MiddleMan</h1>
+    <h3 class="username"><strong>Welcome, {{ result }}</strong></h3>
+
+</header>
+
+<div>
+   
+    <div class="div-b">
+        <h2>Add Patient:</h2>
+        
+        <form class="form" action="{{url_for('add')}}" method="POST">
+            
+            <label for="patient_fname">Patient ID:</label>
+            <input type="text" id="patient_id" name="patient_id">
+            
+            <label for="patient_fname">First name:</label>
+            <input type="text" id="patient_fname" name="patient_fname">
+
+            <label for="patient_lname">Last Name:</label>
+            <input type="text" id="patient_lname" name="patient_lname">
+
+            <label for="patient_age">Age:</label>
+            <input type="number" id="patient_age" name="patient_age">
+
+            <label for="patient_race">Race:</label>
+            <input type="text" id="patient_race" name="patient_race">
+
+            <label for="patient_planname">Plan Name:</label>
+            <input type="text" id="patient_planname" name="patient_planname">
+
+            <label for="patient_netname">Network Name:</label>
+            <input type="text" id="patient_netname" name="patient_netname">
+
+            <label for="patient_formname">Formulary Name:</label>
+            <input type="text" id="patient_formname" name="patient_formname">
+
+            <button><a type="submit">Add Patient</a></button>
+        </form>
+        
+    </div>
+
+</div>
+
+<footer class="footer-p-color">
+    <p>
+        Established 2026
+    </p>
+</footer>
+
+{% endblock body%}
