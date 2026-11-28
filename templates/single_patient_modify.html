@@ -1,70 +1,48 @@
 {%extends "base.html"%}
 
-{%block title%}Home{%endblock%}
+{%block title%}Single Patient Modify{%endblock%}
 
 
 {% block body %}
 <header>
     <h1>MiddleMan</h1>
     <h3 class="username"><strong>Welcome, {{ result }}</strong></h3>
-
+    <h3><a class="beige-text" href="{{url_for('home')}}">Go to Home</a></h3>
 </header>
 
 <div>
-    <h2>Patient Data to Modify:</h2>
+    
     <div class="div-b">
-        
-        <table>
-            <tr>
-                <th>Patient ID</th>
-                <th>First Name</th>
-                <th>Last Name</th>
-                <th>Age</th>
-                <th>Race</th>
-                <th>Insurance Plan</th>
-                <th>Insurance Network</th>
-                <th>Formulary</th>
-            </tr>
-                <tr>
-                {% for field in patient %}
-                    <td>{{ field.patient_id }}</td>
-                    <td>{{ field.f_name }}</td>
-                    <td>{{ field.l_name }}</td>
-                    <td>{{ field.age }}</td>
-                    <td>{{ field.race }}</td>
-                    <td>{{ field.plan_name }}</td>
-                    <td>{{ field.net_name }}</td>
-                    <td>{{ field.form_name }}</td>
-                {% endfor %}
-                </tr>
-                <tr>
-                    <label for="patient_fname">First name:</label>
-                    <td><input type="text" id="patient_fname" name="patient_fname"></td>
+            <h2>Patient Data to Modify:</h2>  
+            <h3>*If a value does NOT need to be replaced, leave it unedited, not blank*</h3>
 
-                    <label for="patient_lname">Last Name:</label>
-                    <td><input type="text" id="patient_lname" name="patient_lname"></td>
+        <form class="form" action="{{url_for('single')}}" method="POST">       
+            <label for="patient_fname">First name:</label>
+            <td><input type="text" value="{{ patient[1] }}" id="patient_fname" name="patient_fname"></td>
 
-                    <label for="patient_age">Age:</label>
-                    <td><input type="text" id="patient_age" name="patient_age"></td>
+            <label for="patient_lname">Last Name:</label>
+            <td><input type="text" value="{{ patient[2] }}" id="patient_lname" name="patient_lname"></td>
 
-                    <label for="patient_planname">Plan Name:</label>
-                    <td><input type="text" id="patient_planname" name="patient_planname"></td>
+            <label for="patient_age">Age:</label>
+            <td><input type="number" value="{{ patient[3] }}" id="patient_age" name="patient_age"></td>
 
-                    <label for="patient_netname">Network Name:</label>
-                    <td><input type="text" id="patient_netname" name="patient_netname"></td>
+            <label for="patient_planname">Plan ID:</label>
+            <td><input type="text" value="{{ patient[4] }}" id="patient_planname" name="patient_planname"></td>
 
-                    <label for="patient_formname">Formulary Name:</label>
-                    <td><input type="text" id="patient_formname" name="patient_formname"></td>
+            <label for="patient_netname">Network ID:</label>
+            <td><input type="text" value="{{ patient[5] }} "id="patient_netname" name="patient_netname"></td>
 
-                    <label for="patient_race">Race:</label>
-                    <td><input type="text" id="patient_race" name="patient_race"></td>
+            <label for="patient_formname">Formulary ID:</label>
+            <td><input type="text" value="{{ patient[6] }}" id="patient_formname" name="patient_formname"></td>
 
-                </tr>
-        </table>
-        <form action="{{url_for('single')}}" method="POST">
+            <label for="patient_race">Race:</label>
+            <td><input type="text" value="{{ patient[7] }}" id="patient_race" name="patient_race"></td>
+
             <button type="submit">Modify Patient</button>
         </form>
         
+        
+
     </div>
 
 </div>

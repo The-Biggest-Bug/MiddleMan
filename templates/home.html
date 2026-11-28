@@ -20,10 +20,11 @@
                 <th>First Name</th>
                 <th>Last Name</th>
                 <th>Age</th>
-                <th>Race</th>
                 <th>Insurance Plan</th>
                 <th>Insurance Network</th>
                 <th>Formulary</th>
+                <th>Race</th>
+                
             </tr>
             {% for field in patient_results %}
                 <tr>
@@ -31,19 +32,22 @@
                     <td>{{ field.f_name }}</td>
                     <td>{{ field.l_name }}</td>
                     <td>{{ field.age }}</td>
-                    <td>{{ field.race }}</td>
                     <td>{{ field.plan_name }}</td>
                     <td>{{ field.net_name }}</td>
                     <td>{{ field.form_name }}</td>
+                    <td>{{ field.race }}</td>
                     
                 </tr>
             {% endfor %}
         </table>
-        <form action="{{url_for('modify')}}" method="GET">
+        <form action="{{url_for('auth_mod')}}" method="GET">
             <button type="submit">Modify Patient</button>
         </form>
-        <form action="{{url_for('add')}}" method="GET">
+        <form action="{{url_for('auth_add')}}" method="GET">
             <button type="submit">Add Patient</button>
+        </form>
+        <form action="{{url_for('auth_delete')}}" method="GET">
+            <button type="submit">Delete Patient</button>
         </form>
         
     </div>

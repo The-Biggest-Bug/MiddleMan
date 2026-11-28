@@ -1,0 +1,56 @@
+{%extends "base.html"%}
+
+{%block title%}Delete Patient{%endblock%}
+
+
+{% block body %}
+<header>
+    <h1>MiddleMan</h1>
+    <h3 class="username"><strong>Welcome, {{ result }}</strong></h3>
+    <h3><a class="beige-text" href="{{url_for('home')}}">Go to Home</a></h3>
+
+</header>
+
+<div>
+   
+    <div class="div-b">
+        <h2>Modify Patient:</h2>
+
+
+        <ul>
+        {% for item in delete_list %}
+            <li>
+            {{ item.f_name }} {{ item.l_name }}
+            <form action="{{ url_for('delete') }}" method="POST" class="form">
+                <input type="hidden" name="delete_id" value="{{ item.patient_id }}">
+                <button type="submit">Delete Patient</button>
+            </form>
+            </li>
+        {% endfor %}
+        </ul>
+
+        <!--
+        <form class="form" action="{{url_for('delete')}}" method="POST">
+            <select name="delete_names">
+                {% for names in delete_list %}
+                    <option id="single_name" name="single_name">{{names.f_name}} {{names.l_name}}</option>
+                    
+                {% endfor %}
+            </select>
+                {% for item in delete_list %}
+                    <input type="hidden" name="chosen_id" value="{{ item.patient_id }}">
+                {% endfor %}
+                <button type="submit">Delete Patient</button>
+        </form>
+         -->
+    </div>
+
+</div>
+
+<footer class="footer-p-color">
+    <p>
+        Established 2026
+    </p>
+</footer>
+
+{% endblock body%}

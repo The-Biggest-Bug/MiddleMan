@@ -39,6 +39,11 @@ h2{
     text-align:right;
 }
 
+.beige-text{
+    color:bisque;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
 .footer-p-color{
     color:bisque;
     text-align:center;
