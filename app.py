@@ -80,7 +80,6 @@ def home():
         """).fetchall()
         
         #patient_results = cursor.fetchall()
-        print("ROWS SENT TO TEMPLATE:", str(patient_results))
         if patient_results is None:
             return render_template("error.html")
         
