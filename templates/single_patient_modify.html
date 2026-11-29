@@ -41,7 +41,24 @@
             <button type="submit">Modify Patient</button>
         </form>
         
-        
+       <div>
+            <h3 class="blue-text">Guide for Plan Codes</h3>
+            {% for plan in plan_list %}
+                <p class="lightblue-text">{{plan.plan_id}}: {{plan.name}}</p>
+            {% endfor %}
+            <br>
+            
+            <h3 class="blue-text">Guide for Network Codes</h3>
+            {% for net in net_list %}
+                <p class="lightblue-text">{{net.network_id}}: {{net.name}}</p>
+            {% endfor %}
+            <br>
+
+            <h3 class="blue-text">Guide for Formulary Codes</h3>
+            {% for form in form_list %}
+                <p class="lightblue-text">{{form.formulary_id}}: {{form.name}}</p>
+            {% endfor %}
+        </div> 
 
     </div>
 

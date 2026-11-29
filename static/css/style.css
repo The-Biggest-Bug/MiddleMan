@@ -1,6 +1,17 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
 header{
     background-color:darkblue;
-    position: fixed;
     left: 0;
     top: 0;
     width: 100%;
@@ -21,8 +32,8 @@ td{
 
 footer{
     background-color:darkblue;
-    position: fixed;
     left: 0;
+    position:fixed;
     bottom: 0;
     width: 100%;
 }
@@ -36,11 +47,21 @@ h1{
 h2{
     color:darkblue;
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    text-align:right;
+    text-align:left;
 }
 
 .beige-text{
     color:bisque;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.blue-text{
+    color:darkblue;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.lightblue-text{
+    color:cornflowerblue;
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 

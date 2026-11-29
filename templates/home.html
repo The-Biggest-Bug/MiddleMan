@@ -14,6 +14,7 @@
     <h2>Your Patient List:</h2>
     <div class="div-b">
         
+        
         <table>
             <tr>
                 <th>Patient ID</th>
@@ -40,16 +41,19 @@
                 </tr>
             {% endfor %}
         </table>
-        <form action="{{url_for('auth_mod')}}" method="GET">
-            <button type="submit">Modify Patient</button>
-        </form>
-        <form action="{{url_for('auth_add')}}" method="GET">
-            <button type="submit">Add Patient</button>
-        </form>
-        <form action="{{url_for('auth_delete')}}" method="GET">
-            <button type="submit">Delete Patient</button>
-        </form>
-        
+        <br>
+        <br>
+        <div class="button-row">
+            <form action="{{url_for('auth_mod')}}" method="GET">
+                <button type="submit">Modify Patient</button>
+            </form>
+            <form action="{{url_for('auth_add')}}" method="GET">
+                <button type="submit">Add Patient</button>
+            </form>
+            <form action="{{url_for('auth_delete')}}" method="GET">
+                <button type="submit">Delete Patient</button>
+            </form>
+        </div>
     </div>
 
 </div>

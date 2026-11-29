@@ -89,7 +89,12 @@ def home():
 @app.route("/add-patient", methods=["GET", "POST"])
 def add():
     if request.method == "GET":
-        return render_template("adding_patient.html", result=result)
+        db = get_db()
+        plan_list = db.execute("SELECT * FROM insurance_plans").fetchall()
+        net_list = db.execute("SELECT * FROM insurance_networks").fetchall()
+        form_list = db.execute("SELECT * FROM formularies").fetchall()
+
+        return render_template("adding_patient.html", plan_list=plan_list, net_list=net_list, form_list=form_list, result=result)
     if request.method == "POST":
         with sqlite3.connect(DATABASE) as conn:    
             #db = get_db()
@@ -209,7 +214,12 @@ def auth_delete():
 @app.route("/modify-single-patient", methods=["GET", "POST"])
 def single():
     if request.method == "GET":
-        return render_template("single_patient_modify.html", patient=patient, result=result)
+        db = get_db()
+        plan_list = db.execute("SELECT * FROM insurance_plans").fetchall()
+        net_list = db.execute("SELECT * FROM insurance_networks").fetchall()
+        form_list = db.execute("SELECT * FROM formularies").fetchall()
+        
+        return render_template("single_patient_modify.html", plan_list=plan_list, net_list=net_list, form_list=form_list, patient=patient, result=result)
 
     if request.method == "POST":
         

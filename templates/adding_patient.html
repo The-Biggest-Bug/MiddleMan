@@ -19,7 +19,7 @@
         <form class="form" action="{{url_for('add')}}" method="POST">
             
             <label for="patient_fname">Patient ID:</label>
-            <input type="text" id="patient_id" name="patient_id">
+            <input type="text" value="PA" id="patient_id" name="patient_id">
             
             <label for="patient_fname">First name:</label>
             <input type="text" id="patient_fname" name="patient_fname">
@@ -34,17 +34,35 @@
             <input type="text" id="patient_race" name="patient_race">
 
             <label for="patient_planname">Plan Name:</label>
-            <input type="text" id="patient_planname" name="patient_planname">
+            <input type="text" value="PL" id="patient_planname" name="patient_planname">
 
             <label for="patient_netname">Network Name:</label>
-            <input type="text" id="patient_netname" name="patient_netname">
+            <input type="text" value="N" id="patient_netname" name="patient_netname">
 
             <label for="patient_formname">Formulary Name:</label>
-            <input type="text" id="patient_formname" name="patient_formname">
+            <input type="text" value="F" id="patient_formname" name="patient_formname">
 
             <button type="submit">Add Patient</button>
         </form>
         
+        <div>
+            <h3 class="blue-text">Guide for Plan Codes</h3>
+            {% for plan in plan_list %}
+                <p class="lightblue-text">{{plan.plan_id}}: {{plan.name}}</p>
+            {% endfor %}
+            <br>
+            
+            <h3 class="blue-text">Guide for Network Codes</h3>
+            {% for net in net_list %}
+                <p class="lightblue-text">{{net.network_id}}: {{net.name}}</p>
+            {% endfor %}
+            <br>
+
+            <h3 class="blue-text">Guide for Formulary Codes</h3>
+            {% for form in form_list %}
+                <p class="lightblue-text">{{form.formulary_id}}: {{form.name}}</p>
+            {% endfor %}
+        </div>
     </div>
 
 </div>
